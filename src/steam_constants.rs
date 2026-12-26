@@ -130,11 +130,11 @@ pub const REGION_3_4_HMAX: f64 = 2.563592004e6;
 ///
 /// The minimum entropy at the boundary of regions 3 and 4 in (J/Kg.K).
 ///
-pub const REGION_3_4_SMIN: f64 = 3.778281340e6;
+pub const REGION_3_4_SMIN: f64 = 3.778281340e3;
 ///
 /// The maximum entropy at the boundary of regions 3 and 4 in (J/Kg.K).
 ///
-pub const REGION_3_4_SMAX: f64 = 5.210887825e6;
+pub const REGION_3_4_SMAX: f64 = 5.210887825e3;
 
 //-----------------------------------------------------------------------
 //
