@@ -407,6 +407,45 @@ fn test_region4() {
 }
 
 #[test]
+fn test_backward_equations_check_values() {
+    //
+    // Check values printed in the IAPWS supplementary releases, compared
+    // with all the digits given there.
+    //
+    use steam::steam_region2::pressure_hs_region2b;
+    use steam::steam_region3::temperature_ps_region3a;
+    //
+    // Supplementary Release on p(h,s), subregion 2b.
+    //
+    for (h, s, p) in [
+        (2800.0e3, 6.0e3, 4.793911442),
+        (3600.0e3, 6.0e3, 83.95519209),
+        (3600.0e3, 7.0e3, 7.527161441),
+    ] {
+        assert_relative_eq!(pressure_hs_region2b(h, s), p, max_relative = 1e-9);
+    }
+    //
+    // Supplementary Release on T(p,h), v(p,h), T(p,s), v(p,s), Table 12.
+    //
+    for (p, s, t) in [
+        (20.0, 3.8e3, 628.2959869),
+        (50.0, 3.6e3, 629.7158726),
+        (100.0, 4.0e3, 705.6880237),
+    ] {
+        assert_relative_eq!(temperature_ps_region3a(p, s), t, max_relative = 1e-9);
+    }
+    //
+    // Not an IAPWS check value: a state near the critical point, computed from
+    // the basic equation for region 3. Coefficient 10 matters only there.
+    //
+    assert_relative_eq!(
+        temperature_ps_region3a(22.5, 4.4e3),
+        648.686,
+        max_relative = 1e-4
+    );
+}
+
+#[test]
 fn test_boundary23() {
     //
     // We are only working with steam boundaries in this test.
